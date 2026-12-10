@@ -1,6 +1,6 @@
 {
   "name": "whitehat",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Authorized security work with Claude Code: engagement scope guard, edit-time security gate, a parallel full-audit workflow with skeptic verification, and deterministic report generation.",
   "author": {
     "name": "HackyJS"

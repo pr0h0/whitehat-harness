@@ -150,6 +150,18 @@ Scanners can't find these; they are high-yield. For each major workflow:
 - **Time:** expiry at exact boundaries, timezone mismatch, clock skew.
 - **Defaults/fallbacks:** posture when config is missing, a feature flag is
   off, a dependency is down, or mid-migration — fail open?
+- **Validate one shape, use another:** a limit, allowlist or ownership check
+  applied to the input as received, then the input is joined, split,
+  flattened, decoded or de-duplicated before use (`ids: ["1,2,3"]` counted as
+  one; nested arrays; repeated ids). Re-apply the check to the final value.
+- **Guards that don't halt:** a callback/middleware that logs, flags or
+  "locks" but neither rejects nor redirects — the request continues.
+- **Migrations and backfills:** identifiers, tokens or multipliers generated
+  from row ids or fixed formulas; security columns defaulted to the weak
+  value; a backfill that re-enables something a later control assumed off.
+- **Quota and billing order:** allowance checked before the action but
+  consumed after it, with no reservation; counters reset by replaying a
+  completed step; charge failures swallowed after delivery.
 
 ## Feature abuse & data leakage — `Information Disclosure`
 - **Export/backup** includes data above the caller's access, other users'
@@ -203,6 +215,17 @@ Scanners can't find these; they are high-yield. For each major workflow:
   short expiry, single-use, prior tokens invalidated, reset link host not
   built from the `Host` header; MFA enrollment/disable requires fresh auth;
   every login path (API, SSO, recovery) enforces MFA.
+- **Pending-auth state:** for each intermediate cookie/token (password-passed,
+  MFA-pending, enrollment secret) — is it bound to one account and one
+  challenge, cleared when the account changes, and invalidated by password
+  reset? Is the code accepted at enrollment marked as used? Are OTP checks
+  atomic (conditional write), and are submitted codes kept out of logs?
+- **One key, two purposes:** the same secret verifying two message types
+  (session JWT and webhook HMAC, signed URL and API signature). A valid MAC
+  from one context can be replayed as the other unless the verifier also
+  checks the message format. Check what each verifier requires of the body.
+- **Login timing:** unknown-account branch must do the same expensive work
+  (dummy hash) as the known-account branch.
 - **Host / X-Forwarded-* trust:** used for absolute URLs, reset links, tenant
   routing, cache keys, or client IP — confirm the proxy strips client copies.
 - **Cache deception/poisoning:** private dynamic responses cacheable (missing
@@ -241,6 +264,11 @@ Scanners can't find these; they are high-yield. For each major workflow:
   calls, email send) before authentication or rate limiting.
 - **Failure modes:** retry storms, poison messages blocking a queue, a
   reachable `throw` that kills a worker process.
+- **Numeric expansion:** parsers that accept exponent notation or unbounded
+  digits (`"1e100000"`) feeding formatters, big-number math, ranges or loops;
+  template-language ranges/loops with no resource limits.
+- **Uncapped dimensions:** user-defined keys × locales × items with no count
+  limit, resolved as a cross product on every read.
 
 ## Supply chain & CI — `Dependencies`
 - GitHub Actions: `pull_request_target` / `workflow_run` checking out and

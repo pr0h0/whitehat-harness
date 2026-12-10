@@ -84,7 +84,7 @@ docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
 
 A finding moves `candidate -> confirmed | needs-validation | rejected`. `needs-validation` means the code supports the claim but the deciding fact (a proxy, WAF, identity provider or deployed config) is not in the repo, or there is no in-scope target to test against. It is reported separately, with the missing fact named. Every finding names the lower-trust principal, the input they control, the control that should stop it, and the concrete result.
 
-The audit workflow uses the checklists in [`references/`](plugins/whitehat/references): eleven areas of web app checks, a sources-and-sinks guide for taint tracing, scanner instructions, and rules for runtime checks.
+The audit workflow uses the checklists in [`references/`](plugins/whitehat/references): eleven areas of web app checks, framework-specific pitfalls (admin panels, ActiveAdmin, Rails, Laravel, Node, Django), a sources-and-sinks guide for taint tracing, scanner instructions, and rules for runtime checks.
 
 Report generation needs Python 3 (standard library only). [`examples/standalone-audit-prompt.md`](examples/standalone-audit-prompt.md) contains the same audit method as a single prompt, for harnesses without plugin support.
 
